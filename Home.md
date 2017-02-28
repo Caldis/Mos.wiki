@@ -4,10 +4,10 @@
   </a>
 </p>
 
-<p align="center">
-  需要更详细的帮助和支持, 请从右边的目录中选择一个主题以查看 <b>-></b>
+<p align="center" size="12">
+  需要更详细的帮助和支持, 请从右边的目录中选择一个主题以查看
 </p>
 <p align="center">
-  To get more information, please choose a help theme from sidebar on right side <b>-></b>
+  To get more information, please choose a help theme from sidebar on right side.
 </p>
 
