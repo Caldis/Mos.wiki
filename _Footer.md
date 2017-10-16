@@ -1,1 +1,1 @@
-Translated by GoogleTranslation
+<p align="center">Translated by GoogleTranslation</p>
