@@ -1,1 +1,1 @@
-`Translated by GoogleTranslation`
+Translated by GoogleTranslation
