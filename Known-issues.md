@@ -3,7 +3,7 @@
 - If you are using a Logitech series of mice, please disable the mouse's smooth scrolling function in Logitech Options
 - if your browser uses a smooth rolling related applications, there will be conflicts, disable the corresponding plug-in can be resolved
 - If you are browsing the page embedded in the smooth rolling of the relevant plug-in, will conflict with the Mos, in serious cases will cause rolling response hysteresis or page rolling cardton
-- If you are using SteerMouse, you may have some unexpected problems, such as triggering unpredictable scaling in the Office family of applications (@YaoZhongtian https://github.com/Caldis/Mos/issues/37)
+- If you are using SteerMouse, you may have some unexpected problems, such as triggering unpredictable scaling in the Microsoft Office family of applications, update your SteerMouse may fix this problem. (@YaoZhongtian https://github.com/Caldis/Mos/issues/37)
 
 # Failure
 - if invalid in an application, check whether the application is still in the whitelist mode and still remain in the exception list, or disable the application's scrolling in the exception list. If it is still invalid, please send a question.
