@@ -1,5 +1,5 @@
 # Conflict
-- Please do not use SmoothScroll and other applications that will handle the mouse wheel
+- Please do not use SmoothScroll or any other applications that will handle the mouse wheel
 - If you are using a Logitech series of mice, please disable the mouse's smooth scrolling function in Logitech Options
 - if your browser uses a smooth rolling related applications, there will be conflicts, disable the corresponding plug-in can be resolved
 - If you are browsing the page embedded in the smooth rolling of the relevant plug-in, will conflict with the Mos, in serious cases will cause rolling response hysteresis or page rolling cardton
