@@ -11,5 +11,5 @@
 
 # Exception
 - If you try to add a Steam application to an exception list, you will sometimes find it not being added to the list normally because the Steam application is actually installed on
-`/Users/[your-username]/Library/Application Support/Steam/steamapps` directory under the directory, and the Application directory is just a shortcut. If you want to add a Steam to the exception list, Above the path to find the corresponding App to add, or go to your Steam in your own set of the folder under the path to add the corresponding App
+`/Users/[your-username]/Library/Application Support/Steam/steamapps/common` directory under the directory, and the Application directory is just a shortcut. If you want to add a Steam to the exception list, Above the path to find the corresponding App to add, or go to your Steam in your own set of the folder under the path to add the corresponding App
 - In some applications that roll in single-screen units (PDF reader, or page application), scrolling once may cause scrolling multiple pages because Mos splits a single scroll into multiple small scrolling to smooth And you can try to add the application in the exception list and then disable its smooth scrolling function; or scroll within the corresponding application with reference to its settings. Mode is set to normal scrolling instead of page scrolling
