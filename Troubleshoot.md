@@ -5,7 +5,7 @@
 - If you are browsing the page embedded in the smooth scrolling plug-in, it will conflict with the Mos, in serious cases will cause scrolling response hysteresis or page scrolling lagging.
 - If you are using SteerMouse, you may have some unexpected problems, such as triggering unpredictable scaling in the Microsoft Office family of applications, update your SteerMouse may fix this problem. (@YaoZhongtian https://github.com/Caldis/Mos/issues/37)
 
-# Failure
+# Not work
 - If invalid in an application, check whether the application is still in the whitelist mode and still remain in the exception list, or disable the application's scrolling in the exception list. If it is still invalid, please send a issue.
 - Mos can not distinguish the touchpad and mouse scroll in OSx86, because the OSx86's touchpad drive is actually a simulated ordinary mouse (also can not use touch gestures), in other words, whether the mouse or touchpad of the scrolling events, will all be handled by the Mos.
 
