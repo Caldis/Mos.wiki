@@ -6,4 +6,4 @@
 # English
 [[Introduction]]
 
-[[Known issues]]
+[[Troubleshoot]]
