@@ -1,6 +1,6 @@
 <p align="center">
   <a href="http://mos.u2sk.com/">
-    <img width="320" src="https://github.com/Caldis/Mos/blob/master/docs/Intro.png?raw=true">
+    <img width="320" src="https://github.com/Caldis/Mos/blob/master/docs/resources/image/intro.png?raw=true">
   </a>
 </p>
 
