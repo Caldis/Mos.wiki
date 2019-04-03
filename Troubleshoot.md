@@ -1,3 +1,6 @@
+# Scrolling a lot of pages/rows in one software
+- In some software, for readability, the developer usually sets the software to scroll by page/row to ensure that their application can display its contents completely without being cut. In such applications, usually The practice is to convert each original scroll into a whole page or a whole line in his software, so that every time after the end of the scroll, it will stay in the correct position. But the smoothing principle of Mos is the original Scrolling events are converted to a series of discrete scrolling events by interpolation, which causes the scrolling of the above software to not work properly, thus scrolling many pages/rows at a time. Our suggestion is to add such software to the exception list, and It disables smooth scrolling. After all, they don't need it either.
+
 # Conflict
 - Please do not use SmoothScroll or any other applications that will handle the mouse wheel.
 - If you are using a Logitech series of mice, please disable the mouse's smooth scrolling function in Logitech Options.
