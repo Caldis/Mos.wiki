@@ -13,4 +13,4 @@
 
 [[Troubleshoot]]
 
-[[If the App isn’t allowed to open by macOS]]
+[[If the App isn’t allowed to open]]
