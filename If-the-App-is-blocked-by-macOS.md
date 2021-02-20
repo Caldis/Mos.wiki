@@ -8,7 +8,7 @@ To solve this problem, we provide here a few possible secure solutions for you t
 ## Manually override the security settings and release the application
 
 Please refer to the official guidelines
-[https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+[https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
 
 
 ## Remove extended attributes from files to bypass Gatekeeper checks
