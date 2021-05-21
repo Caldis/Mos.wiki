@@ -53,13 +53,13 @@ https://superuser.com/questions/28384/what-should-i-do-about-com-apple-quarantin
 
 # Can't get access to accessibility correctly
 
-If you have Mos checked in Accessibility, but it still doesn't work, you can refer to the solution given in the community
+Suppose you have checked Mos in the helper function, but the application still doesn't work, you can try to uncheck it first, and then check it again
 
-We're not sure if it will work for you, but give it a try
+If it still doesn't work, you can also refer to the solution given in the community, although we are not sure if it will work for you, but you may want to try it
 
-1. Turn off Mos
-2. System Settings - Security & Privacy - Privacy - Accessibility, unlock the settings, then find Mos.app
-3. Uncheck Mos.app first, then tap the - sign below to remove it completely, then lock and close the settings page
+1. turn off Mos
+2. System Settings - Security & Privacy - Privacy - Accessibility, Unlock Settings, then find Mos.app
+3. Uncheck Mos.app, then tap the - sign at the bottom to remove it completely, then lock and close the settings page
 4. Restart Mos and re-check Mos.app as prompted
 
 Credit by [@HunDunDM](https://github.com/HunDunDM): https://github.com/Caldis/Mos/issues/394#issuecomment-836132924
