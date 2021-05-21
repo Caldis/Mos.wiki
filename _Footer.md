@@ -1,1 +1,1 @@
-<p align="center">Translated by GoogleTranslation</p>
+<p align="center">Translate by DeepL</p>
