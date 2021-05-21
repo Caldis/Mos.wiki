@@ -13,4 +13,4 @@
 
 [[Troubleshoot]]
 
-[[If the App isn’t allowed to open]]
+[[If the App not work properly]]
