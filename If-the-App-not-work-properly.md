@@ -62,4 +62,4 @@ We're not sure if it will work for you, but give it a try
 3. Uncheck Mos.app first, then tap the - sign below to remove it completely, then lock and close the settings page
 4. Restart Mos and re-check Mos.app as prompted
 
-Credit: https://github.com/Caldis/Mos/issues/394#issuecomment-836132924
+Credit by [@HunDunDM](https://github.com/HunDunDM): https://github.com/Caldis/Mos/issues/394#issuecomment-836132924
