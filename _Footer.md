@@ -1,1 +1,1 @@
-<p align="center">Translate by DeepL</p>
+<p align="center">Mos</p>
