@@ -1,65 +1,83 @@
-# Can't start
-Since we currently have no additional requirements to join the Apple Developer Program, the packages currently released on Github Release are not signed.
+# When the App Won’t Launch
 
-Therefore, in newer versions of macOS, it is normal for the built-in Gatekeeper feature (also known as the File Quarantine feature) to prevent the application from executing.
+  In short, macOS Gatekeeper reviews every new app and blocks anything it sees as “unidentified.” It’s a normal security layer—don’t panic. The steps below
+  show how to run Mos on your machine (you’ll need the Terminal).
 
-To solve this problem, we provide here a few possible secure solutions for you to execute Mos (command line required)
+  > **What is Gatekeeper?**
+  > Gatekeeper debuted alongside OS X 10.8 Mountain Lion in 2012. Apple introduced three trust levels: Mac App Store only, Mac App Store + identified
+  developers (those who pay $99/year for a Developer ID certificate), and “Anywhere.” Anything outside the first two buckets is labelled “unidentified” and
+  requires extra confirmation from the user.
+  > In macOS 10.15 Catalina (2019), Apple added notarization on top of signatures—Developer ID apps must pass notarization to launch without warnings. Apple
+  also hides the “Anywhere” toggle by default.
+  > Developers without a paid account can only ship unsigned builds and ask users to override Gatekeeper. In other words, since 2012 Gatekeeper has treated “no
+  paid certificate” as “unverified source,” and subsequent releases tightened the screws without changing that core logic.
 
+  ---
 
-### Manually override the security settings and release the application
+  ## Scenario 1: “The application can’t be opened”
 
-Please refer to the official guidelines
-[https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+  ![app-cant-open](https://github.com/user-attachments/assets/11965fa0-c62e-4bd3-b175-383ebf191b90)
 
+  This happens because the bundle still carries a revoked signature. Re-sign it locally with an ad-hoc (certificate-free) signature:
 
-### Remove extended attributes from files to bypass Gatekeeper checks
+  ```bash
+  # Assuming Mos lives in /Applications
+  codesign --force --deep --sign - /Applications/Mos.app
 
-In macOS, any executable downloaded over the network will have an extension called `com.apple.quarantine` that identifies the source and time of the file download.
+  If that succeeds, macOS usually moves on to the next Gatekeeper prompt (😤).
 
-In a terminal, go to the directory where Mos.app is located and enter the following code
-```
-xattr -d com.apple.quarantine Mos.app
-```
-To remove the ``com.apple.quarantine'' extension from the ``Mos.app'' file, then double-click to run the application directly
+  ———
 
+  ## Scenario 2: “Unable to verify the app for malicious software”
 
-### Changing the Gatekeeper inspection level
+  malware-warning
 
-Under normal circumstances macOS only allows the following types of apps to be executed directly
-- Apps from the AppStore or
-- Apps that have been signed by an Apple Developer Progam account
+  Gatekeeper flags anything downloaded from the internet by attaching a com.apple.quarantine attribute. Use one of the following:
 
-In earlier versions of macOS, you could set Gatekeeper to allow the installation of apps from `all sources` directly in `System Preferences/Security & Privacy`.
+  ### Option 1: Approve it in System Settings
 
-In recent versions, however, this option is hidden, and you can set Gatekeeper by typing the following code in the terminal
-```
-sudo spctl --master-disable
-```
-Now, Gatekeeper will not prevent any applications from running!
+  Follow Apple’s official doc: https://support.apple.com/guide/mac-help/mh40616/mac (https://support.apple.com/guide/mac-help/mh40616/mac)
 
-If necessary, you can also restore the Gatekeeper settings by entering the following code in the terminal
-```
-sudo spctl --master-enable
-```
+  ### Option 2: Remove the quarantine flag via Terminal
 
-If you are concerned about the security of the pre-compiled files, you can also review or compile the code yourself, and you are more than welcome to contribute code !
+  # Assuming Mos lives in /Applications
+  xattr -dr com.apple.quarantine /Applications/Mos.app
 
-### Related reading
-https://support.apple.com/en-us/HT202491
+  Once the quarantine attribute is gone, Gatekeeper treats the app as a local build.
 
-https://eshop.macsales.com/blog/57866-how-to-work-with-and-around-gatekeeper
+  ### Option 3: Lower Gatekeeper’s security level (not recommended)
 
-https://superuser.com/questions/28384/what-should-i-do-about-com-apple-quarantine
+  Since macOS 10.15, the “Anywhere” option is hidden. You can temporarily disable Gatekeeper:
 
-# Can't get access to accessibility correctly
+  sudo spctl --master-disable
 
-Suppose you have checked Mos in the helper function, but the application still doesn't work, you can try to uncheck it first, and then check it again
+  When you’re done, re-enable it:
 
-If it still doesn't work, you can also refer to the solution given in the community, although we are not sure if it will work for you, but you may want to try it
+  sudo spctl --master-enable
 
-1. turn off Mos
-2. System Settings - Security & Privacy - Privacy - Accessibility, Unlock Settings, then find Mos.app
-3. Uncheck Mos.app, then tap the - sign at the bottom to remove it completely, then lock and close the settings page
-4. Restart Mos and re-check Mos.app as prompted
+  If you’re still unsure about the prebuilt binary, you’re welcome to audit or compile the code yourself—we appreciate contributions.
 
-Credit by [@HunDunDM](https://github.com/HunDunDM): https://github.com/Caldis/Mos/issues/394#issuecomment-836132924
+  ———
+
+  # Mos Launches but Doesn’t Work / Accessibility Access Fails
+
+  After updating Mos, re-signing it, moving it, or upgrading macOS, you might see Mos listed under Accessibility but the toggle has no effect. That’s how the
+  TCC (Transparency, Consent, and Control) database works.
+
+  > What is TCC?
+  > System permissions are tracked in the TCC database. Each entry matches on bundle identifier, path, and code-signing requirement. When any of those change—
+  > new build, new path, new signature—the system treats it as a different app, so the old grant stops working even though you still see it in the UI.
+
+  ### Option 1: Re-authorize via System Settings
+
+  1. Quit Mos.
+  2. Open System Settings → Privacy & Security → Accessibility.
+  3. Unlock, select Mos, click the minus (-) button to remove it.
+  4. Add /Applications/Mos.app again and enable the switch.
+
+  ### Option 2: Reset via Terminal
+
+  # Clears Mos from the Accessibility permission list
+  tccutil reset Accessibility com.caldis.Mos
+
+  After the reset, relaunch Mos and follow the prompts.
