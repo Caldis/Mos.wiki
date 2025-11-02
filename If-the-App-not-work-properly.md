@@ -19,6 +19,8 @@ If that succeeds, macOS usually moves on to the next Gatekeeper prompt (😤).
 
 ## Scenario 2: “Unable to verify the app for malicious software” malware-warning
 
+<img width="372" height="380" alt="image" src="https://github.com/user-attachments/assets/8e1b9f78-e8a4-45f1-ac82-93135bbcf62f" />
+
 Gatekeeper flags anything downloaded from the internet by attaching a com.apple.quarantine attribute. Use one of the following:
 
 ### Option 1: Approve it in System Settings
