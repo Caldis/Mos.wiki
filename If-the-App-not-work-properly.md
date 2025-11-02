@@ -25,7 +25,7 @@ Gatekeeper flags anything downloaded from the internet by attaching a com.apple.
 
 ### Option 1: Approve it in System Settings
 
-Follow Apple’s official doc: https://support.apple.com/guide/mac-help/mh40616/mac (https://support.apple.com/guide/mac-help/mh40616/mac)
+Follow Apple’s official doc: [https://support.apple.com/guide/mac-help/mh40616/mac](https://support.apple.com/guide/mac-help/mh40616/mac)
 
 ### Option 2: Remove the quarantine flag via Terminal
 
