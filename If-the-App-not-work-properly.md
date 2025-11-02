@@ -6,7 +6,7 @@ In short, macOS Gatekeeper reviews every new app and blocks anything it sees as 
 
 ## Scenario 1: “The application can’t be opened”
 
-![app-cant-open](https://github.com/user-attachments/assets/11965fa0-c62e-4bd3-b175-383ebf191b90)
+<img width="372" height="304" alt="image" src="https://github.com/user-attachments/assets/b5abdd89-9451-4e0a-b835-6e532d05e172" />
 
 This happens because the bundle still carries a revoked signature. Re-sign it locally with an ad-hoc (certificate-free) signature:
 
