@@ -1,3 +1,5 @@
+> Starting from [4.0.0-beta-20251105](https://github.com/Caldis/Mos/releases/tag/4.0.0-beta-1105), the application has been signed and notarized and will no longer be prompted as malware.
+
 # When the App Won’t Launch 
 
 In short, I did not pay for the "Apple Developer Program", and macOS Gatekeeper reviews every new app and blocks anything it sees as “unidentified.” It’s a normal security layer—don’t panic. The steps below show how to run Mos on your machine (you’ll need the Terminal). 
