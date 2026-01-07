@@ -4,7 +4,7 @@
 
 # When the App Won’t Launch 
 
-In short, I did not pay for the "Apple Developer Program", and macOS Gatekeeper reviews every new app and blocks anything it sees as “unidentified.” It’s a normal security layer—don’t panic. The steps below show how to run Mos on your machine (you’ll need the Terminal). 
+Generally the macOS Gatekeeper reviews every new app and blocks anything it sees as “unidentified.” It’s a normal security layer—don’t panic. The steps below show how to run Mos on your machine (you’ll need the Terminal). 
 
 > <br><b>What is Gatekeeper?</b><br><br>Gatekeeper debuted with OS X 10.8 Mountain Lion in 2012. Apple split app sources into three bands: Mac App Store, identified developers (the $99/year Developer ID program), and Anywhere (most indie builds). Anything outside the first two buckets is treated as “Anywhere” so users must confirm manually.<br><br>In macOS 10.15 Catalina, Apple layered on [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution): even with a Developer ID certificate, you still need to pass Apple’s notarization service to launch without warnings. Around the same time, the “Anywhere” toggle was hidden, nudging developers toward the paid route.<br><br>If you don’t join the program, you can only ship unsigned builds and ask users to bypass Gatekeeper. Bottom line: since 2012, Gatekeeper has equated “no paid certificate” with “unverified source,” and later releases only tightened that posture.<br>&nbsp;
 
