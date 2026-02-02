@@ -1,8 +1,4 @@
-<p align="center">
-  <a href="http://mos.caldis.me">
-    <img width="320" src="https://github.com/Caldis/Mos/blob/master/dmg/dmg-icon.png?raw=true">
-  </a>
-</p>
+
 
 <p align="center" size="12">
   <font size="12">需要更详细的帮助和支持, 请从右边的目录中选择一个主题以查看</font>
