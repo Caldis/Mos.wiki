@@ -1,10 +1,33 @@
-> Starting from [4.0.0-beta-20251105](https://github.com/Caldis/Mos/releases/tag/4.0.0-beta-1105), the application has been signed and notarized and will no longer be prompted as malware.
+# Mos Launches but Doesn’t Work / Accessibility Access Fails
+
+After updating Mos, re-signing it, moving it, or upgrading macOS, you might see Mos listed under Accessibility but the toggle has no effect. This is caused by a rule-match issue in the TCC database.
+
+> <br><b>What is TCC?</b><br><br>The system tracks permissions through the TCC framework and database. Each entry matches the bundle identifier, path, code sign, and more.<br><br>When any of those attributes change—like a new build or a different location—the record no longer matches, so the UI may list the app but the authorization isn’t actually active.<br> 
+
+### Option 1: Re-authorize via System Settings
+
+1. Quit Mos.
+2. Open System Settings → Privacy & Security → Accessibility.
+3. Unlock, select Mos, click the minus (-) button to remove it.
+4. Add /Applications/Mos.app again and enable the switch.
+
+### Option 2: Reset via Terminal
+
+```bash
+# Clears Mos from the Accessibility permission list
+tccutil reset Accessibility com.caldis.Mos
+```
+
+After the reset, relaunch Mos and follow the prompts.
+
 
 ---
 
 # When the App Won’t Launch 
 
 Generally the macOS Gatekeeper reviews every new app and blocks anything it sees as “unidentified.” It’s a normal security layer—don’t panic. The steps below show how to run Mos on your machine (you’ll need the Terminal). 
+
+> Starting from [4.0.0-beta-20251105](https://github.com/Caldis/Mos/releases/tag/4.0.0-beta-1105), the application has been signed and notarized and will no longer be prompted as malware.
 
 > <br><b>What is Gatekeeper?</b><br><br>Gatekeeper debuted with OS X 10.8 Mountain Lion in 2012. Apple split app sources into three bands: Mac App Store, identified developers (the $99/year Developer ID program), and Anywhere (most indie builds). Anything outside the first two buckets is treated as “Anywhere” so users must confirm manually.<br><br>In macOS 10.15 Catalina, Apple layered on [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution): even with a Developer ID certificate, you still need to pass Apple’s notarization service to launch without warnings. Around the same time, the “Anywhere” toggle was hidden, nudging developers toward the paid route.<br><br>If you don’t join the program, you can only ship unsigned builds and ask users to bypass Gatekeeper. Bottom line: since 2012, Gatekeeper has equated “no paid certificate” with “unverified source,” and later releases only tightened that posture.<br>&nbsp;
 
@@ -55,25 +78,3 @@ sudo spctl --master-enable
 ```
 
 If you’re still unsure about the prebuilt binary, you’re welcome to audit or compile the code yourself—we appreciate contributions.
-
-# Mos Launches but Doesn’t Work / Accessibility Access Fails
-
-After updating Mos, re-signing it, moving it, or upgrading macOS, you might see Mos listed under Accessibility but the toggle has no effect. This is caused by a rule-match issue in the TCC database.
-
-> <br><b>What is TCC?</b><br><br>The system tracks permissions through the TCC framework and database. Each entry matches the bundle identifier, path, code sign, and more.<br><br>When any of those attributes change—like a new build or a different location—the record no longer matches, so the UI may list the app but the authorization isn’t actually active.<br> 
-
-### Option 1: Re-authorize via System Settings
-
-1. Quit Mos.
-2. Open System Settings → Privacy & Security → Accessibility.
-3. Unlock, select Mos, click the minus (-) button to remove it.
-4. Add /Applications/Mos.app again and enable the switch.
-
-### Option 2: Reset via Terminal
-
-```bash
-# Clears Mos from the Accessibility permission list
-tccutil reset Accessibility com.caldis.Mos
-```
-
-After the reset, relaunch Mos and follow the prompts.
